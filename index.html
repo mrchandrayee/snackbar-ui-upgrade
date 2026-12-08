@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Responsive basic and premium snackbar UI components.">
+  <title>Snackbar UI Upgrade</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="heading">
+      <h1>SNACKBAR UI UPGRADE</h1>
+      <p>HTML | CSS | JS</p>
+    </header>
+
+    <section class="showcase" aria-label="Snackbar styles">
+      <div class="panel basic-panel">
+        <h2>BASIC SNACKBAR</h2>
+        <div class="snackbar-list" id="basic-list">
+          <article class="snackbar basic success">
+            <span class="icon">✓</span><div class="message"><strong>Success!</strong><small>Your action was completed.</small></div>
+            <button class="close" aria-label="Dismiss success notification">×</button>
+          </article>
+          <article class="snackbar basic info">
+            <span class="icon">ⓘ</span><div class="message"><strong>Information</strong><small>Information message for you.</small></div>
+            <button class="close" aria-label="Dismiss information notification">×</button>
+          </article>
+          <article class="snackbar basic warning">
+            <span class="icon">⚠</span><div class="message"><strong>Warning!</strong><small>Please be careful.</small></div>
+            <button class="close" aria-label="Dismiss warning notification">×</button>
+          </article>
+          <article class="snackbar basic error">
+            <span class="icon">×</span><div class="message"><strong>Error!</strong><small>Something went wrong.</small></div>
+            <button class="close" aria-label="Dismiss error notification">×</button>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel premium-panel">
+        <h2>PREMIUM SNACKBAR</h2>
+        <div class="snackbar-list" id="premium-list">
+          <article class="snackbar premium success">
+            <span class="icon">✓</span><div class="message"><strong>Success!</strong><small>Your action was completed.</small></div>
+            <button class="close" aria-label="Dismiss success notification">×</button>
+          </article>
+          <article class="snackbar premium info">
+            <span class="icon">ⓘ</span><div class="message"><strong>Information</strong><small>Information message for you.</small></div>
+            <button class="close" aria-label="Dismiss information notification">×</button>
+          </article>
+          <article class="snackbar premium warning">
+            <span class="icon">⚠</span><div class="message"><strong>Warning!</strong><small>Please be careful.</small></div>
+            <button class="close" aria-label="Dismiss warning notification">×</button>
+          </article>
+          <article class="snackbar premium error">
+            <span class="icon">×</span><div class="message"><strong>Error!</strong><small>Something went wrong.</small></div>
+            <button class="close" aria-label="Dismiss error notification">×</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo">
+      <div class="demo-heading"><div><span class="eyebrow">TRY IT OUT</span><h2>Trigger a notification</h2></div><button class="reset" id="reset">↻ Reset examples</button></div>
+      <p class="demo-copy">Choose a type and style. New notifications appear in the live notification area and can be dismissed.</p>
+      <div class="controls">
+        <label>Notification type
+          <select id="type">
+            <option value="success">Success</option><option value="info">Information</option><option value="warning">Warning</option><option value="error">Error</option>
+          </select>
+        </label>
+        <label>Visual style
+          <select id="style"><option value="premium">Premium</option><option value="basic">Basic</option></select>
+        </label>
+        <button class="trigger" id="trigger">Show snackbar <span>↗</span></button>
+      </div>
+      <div class="live-area"><div class="live-label">LIVE NOTIFICATIONS</div><div id="live-list" aria-live="polite" aria-atomic="false"></div></div>
+    </section>
+
+    <section class="code-preview" aria-label="Implementation preview">
+      <div class="code-window"><div class="window-bar"><i></i><i></i><i></i><span>HTML</span></div><pre><code>&lt;div class="snackbar premium success"&gt;
+  &lt;span class="icon"&gt;✓&lt;/span&gt;
+  &lt;div class="message"&gt;
+    &lt;strong&gt;Success!&lt;/strong&gt;
+    &lt;small&gt;Your action was completed.&lt;/small&gt;
+  &lt;/div&gt;
+  &lt;button class="close"&gt;×&lt;/button&gt;
+&lt;/div&gt;</code></pre></div>
+      <div class="code-window"><div class="window-bar"><i></i><i></i><i></i><span>CSS</span></div><pre><code>.snackbar.premium {
+  color: white;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(110deg,
+    #18a967 0%, #08a9c8 100%);
+  box-shadow: 0 8px 18px #0003,
+    inset 0 2px 4px #ffffff55;
+  animation: slideIn .35s ease both;
+}</code></pre></div>
+      <div class="code-window js-window"><div class="window-bar"><i></i><i></i><i></i><span>JavaScript</span></div><pre><code>document.querySelectorAll(".snackbar-close")
+  .forEach((button) => {
+    button.addEventListener("click", () => {
+      const item = button.closest(".snackbar");
+      item.classList.add("is-removing");
+      item.addEventListener("animationend",
+        () => item.remove(), { once: true });
+    });
+  });</code></pre></div>
+    </section>
+    <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>

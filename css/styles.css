@@ -1,0 +1,62 @@
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#191a2b;background:#f5f6ff;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;padding:35px 18px 28px;background:#f5f6ff}
+.page{width:min(100%,900px);margin:auto}
+.heading{text-align:center;margin:0 0 27px}
+.heading h1{font-size:clamp(1.8rem,5vw,3.25rem);line-height:1.05;letter-spacing:-.045em;font-weight:1000;color:#2868f3;margin:0}
+.heading p{font-size:.98rem;font-weight:900;margin:6px 0 0;color:#181927}
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.panel{border-radius:22px;padding:15px 13px 17px;min-width:0}
+.panel h2{text-align:center;font-size:clamp(.9rem,2vw,1.12rem);font-weight:950;margin:0 0 15px;white-space:nowrap}
+.basic-panel{background:linear-gradient(145deg,#e8f0ff,#e1eaff);box-shadow:0 12px 26px #b4c9ec55}
+.premium-panel{background:linear-gradient(145deg,#f5e7ff,#e9e5ff);box-shadow:0 12px 28px #c9b1f455}
+.snackbar-list{display:flex;flex-direction:column;gap:13px}
+.snackbar{display:flex;align-items:center;gap:10px;min-width:0;min-height:56px;padding:9px 11px;border-radius:10px;position:relative;overflow:hidden}
+.snackbar .icon{flex:0 0 25px;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font-size:1rem;font-weight:900}
+.message{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.message strong{font-size:.72rem;line-height:1.2;font-weight:850}
+.message small{font-size:.58rem;line-height:1.35;opacity:.9}
+.close{border:0;background:transparent;color:inherit;opacity:.85;font-size:1.12rem;line-height:1;padding:3px;cursor:pointer;flex:0 0 auto}
+.close:hover{opacity:1;transform:scale(1.15)}
+.basic{box-shadow:0 4px 9px #2222}
+.basic.success{background:#b9f49b;color:#25472c}.basic.success .icon{color:#279a4e}
+.basic.info{background:#d2e5ff;color:#1c426c}.basic.info .icon{color:#2584dc}
+.basic.warning{background:#ffdf88;color:#66420b}.basic.warning .icon{color:#c88700}
+.basic.error{background:#ff9a9a;color:#6e2228}.basic.error .icon{color:#d52e38}
+.premium{color:white;border:1px solid #ffffff75;box-shadow:0 7px 14px #211b3d35,inset 0 2px 4px #ffffff55}
+.premium.success{background:linear-gradient(110deg,#169d60,#09a9c6)}
+.premium.info{background:linear-gradient(110deg,#087fb8,#4a36e8)}
+.premium.warning{background:linear-gradient(110deg,#f2a400,#ed087b)}
+.premium.error{background:linear-gradient(110deg,#ef3977,#6725e7)}
+.premium .icon{border:1px solid #ffffffa8;background:#ffffff24;box-shadow:inset 0 1px 3px #fff8;font-size:.95rem}
+.premium .message strong{font-size:.73rem}.premium .message small{font-size:.59rem}
+.snackbar.is-removing{animation:fadeOut .22s ease forwards}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeOut{to{opacity:0;transform:translateX(22px) scale(.96);max-height:0;margin:0;padding-top:0;padding-bottom:0}}
+.demo{margin:28px auto 0;background:#fff;border:1px solid #e8e9f2;border-radius:17px;padding:19px 20px;box-shadow:0 9px 24px #25254a0c}
+.demo-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.eyebrow{font-size:.62rem;letter-spacing:.13em;color:#7650e9;font-weight:900}
+.demo h2{font-size:1.12rem;margin:3px 0 0;letter-spacing:-.02em}
+.demo-copy{color:#77798a;font-size:.76rem;margin:8px 0 16px;line-height:1.5}
+.reset{border:0;background:#f1edff;color:#6e4bce;border-radius:8px;padding:8px 10px;font-size:.68rem;font-weight:800;cursor:pointer}
+.controls{display:flex;align-items:end;gap:11px;flex-wrap:wrap}
+.controls label{display:grid;gap:6px;color:#696a78;font-size:.67rem;font-weight:750;flex:1;min-width:120px}
+select{width:100%;padding:10px 11px;border:1px solid #dedee9;border-radius:9px;background:#fff;color:#262638;font:inherit;font-size:.75rem}
+.trigger{border:0;border-radius:9px;background:linear-gradient(105deg,#7548ed,#426af4);color:#fff;padding:11px 16px;font-size:.74rem;font-weight:850;cursor:pointer;box-shadow:0 7px 15px #7055d633}
+.trigger:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.trigger span{margin-left:8px}
+.live-area{margin-top:18px;padding-top:13px;border-top:1px solid #eeeef4}
+.live-label{font-size:.59rem;letter-spacing:.12em;color:#9898a5;font-weight:900;margin-bottom:9px}
+#live-list{display:grid;gap:8px}
+#live-list:empty:after{content:"Your triggered notifications will appear here.";color:#a0a0ad;font-size:.7rem}
+#live-list .snackbar{max-width:470px;min-height:52px}
+.code-preview{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:min(100%,660px);margin:28px auto 0;padding:7px;background:#17181d;border-radius:3px}
+.code-window{background:#202127;min-width:0;overflow:hidden}
+.window-bar{height:21px;background:#292a30;display:flex;align-items:center;gap:5px;padding:0 8px}
+.window-bar i{width:7px;height:7px;border-radius:50%;background:#f0645b}.window-bar i:nth-child(2){background:#f0c24e}.window-bar i:nth-child(3){background:#4fc77c}
+.window-bar span{font-size:.56rem;color:#aaa;margin:auto}
+pre{margin:0;padding:11px 9px;white-space:pre-wrap;overflow-wrap:anywhere;color:#c4c8d3;font: .56rem/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+.js-window{grid-column:1/-1}
+footer{text-align:center;margin:20px 0 0;color:#2868f3;font-size:.72rem;font-weight:950;letter-spacing:.02em}
+@media(max-width:560px){body{padding:25px 11px}.showcase{gap:8px}.panel{padding:12px 8px 13px;border-radius:15px}.panel h2{font-size:.72rem;margin-bottom:12px}.snackbar-list{gap:9px}.snackbar{gap:5px;padding:8px 6px;min-height:52px}.snackbar .icon{width:20px;height:20px;flex-basis:20px;font-size:.78rem}.message strong{font-size:.61rem}.message small{font-size:.49rem}.close{font-size:.9rem;padding:1px}.premium .message strong{font-size:.62rem}.premium .message small{font-size:.49rem}.demo{padding:15px 13px}.demo-heading{align-items:flex-start}.demo h2{font-size:1rem}.reset{font-size:.6rem}.controls{gap:8px}.controls label{min-width:calc(50% - 5px)}.trigger{width:100%}.code-preview{grid-template-columns:1fr}.js-window{grid-column:auto}}
+@media(max-width:360px){.panel h2{font-size:.65rem}.snackbar .icon{display:none}.message strong{font-size:.56rem}.message small{font-size:.46rem}}
